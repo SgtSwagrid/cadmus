@@ -29,7 +29,7 @@ lazy val cadmus = projectMatrix
     // A matrix resolves sources against the working directory, which is not
     // this build's base when another build includes it by reference.
     sourceDirectory := (ThisBuild / baseDirectory).value / "src",
-    libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test,
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
   )
   .jvmPlatform(scalaVersions = Seq(scala3))
   .jsPlatform(scalaVersions = Seq(scala3))
@@ -49,8 +49,8 @@ lazy val `cadmus-without-docs` = projectMatrix
     Test / unmanagedSourceDirectories      := Seq(
       (ThisBuild / baseDirectory).value / "src" / "test-without-docs" / "scala",
     ),
-    Test / unmanagedResourceDirectories := Nil,
-    libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test,
+    Test / unmanagedResourceDirectories    := Nil,
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
   )
   .jvmPlatform(scalaVersions = Seq(scala3))
   .jsPlatform(scalaVersions = Seq(scala3))
