@@ -1,7 +1,26 @@
-import sbt._
-import sbt.Keys._
-import sbtunidoc.BaseUnidocPlugin.autoImport.*
+import org.scalajs.jsenv.nodejs.NodeJSEnv
 import sbtunidoc.ScalaUnidocPlugin
+
+ThisBuild / description := "Reads Scaladoc comments at compile time."
+
+ThisBuild / homepage := Some(uri("https://alecdorrington.com/cadmus"))
+
+ThisBuild / organization         := "com.alecdorrington"
+ThisBuild / organizationName     := "Alec Dorrington"
+ThisBuild / organizationHomepage := Some(uri("https://alecdorrington.com"))
+
+// Still in beta: anything may change between minor versions until 1.0.0.
+ThisBuild / versionScheme := Some("early-semver")
+
+ThisBuild / licenses :=
+  List("MIT" -> uri("https://opensource.org/licenses/MIT"))
+
+ThisBuild / developers := List(Developer(
+  id = "SgtSwagrid",
+  name = "Alec Dorrington",
+  email = "alecdorrington@gmail.com",
+  url = uri("https://github.com/SgtSwagrid"),
+))
 
 val scala3 = "3.9.0"
 
@@ -16,6 +35,13 @@ ThisBuild / scalacOptions ++= Seq(
   "-unchecked",
   "-Wunused:all",
 )
+
+// Whatever is compiled to JavaScript runs in the Node.js that sbt downloads
+// itself (see `ManagedNode`), never in one on the `PATH`.
+ThisBuild / jsEnv := Def.uncached {
+  val node = ManagedNode.nodeExecutable.value.getAbsolutePath
+  NodeJSEnv(NodeJSEnv.Config().withExecutable(node))
+}
 
 // Every project is named after the library so as not to clash with the
 // projects of a build that includes this one by reference. The matrix's sources
@@ -71,5 +97,10 @@ lazy val `cadmus-root` = project
     // The JS side would only document the same sources again.
     ScalaUnidoc / unidoc / unidocProjectFilter :=
       inProjects(cadmus.jvm(scala3)),
-    ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Cadmus"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Cadmus") ++ after.drop(2)
+    },
   )

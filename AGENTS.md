@@ -44,7 +44,7 @@ Cadmus is developed here: make every change in this repository, by pull request.
 `CONTRIBUTING.md`, `docs/STYLE_GUIDE.md`) is synced into it from
 [Scala Library Config](https://github.com/SgtSwagrid/scala-library-config) by
 [GitHub Graph](https://github.com/SgtSwagrid/github-graph), which overwrites local edits, so change those files there.
-`build.sbt`, `release.sbt`, `project/plugins-scalajs.sbt`, `README.md`, this file and the sources belong to the library.
+`build.sbt`, `project/plugins-scalajs.sbt`, `README.md`, this file and the sources belong to the library.
 
 ### Build
 
@@ -80,8 +80,6 @@ Cadmus is developed here: make every change in this repository, by pull request.
 
 - When the user asks for help with a compilation or type error, start by running `sbt compile` to see the error for yourself.
   If there are many errors, making it unclear which one the user is referring to, ask them to clarify, and then focus only on that issue.
-- IntelliJ MCP integration is active. When a request seems to implicitly refer to something the user is looking at, always check
-  `mcp__ide__getDiagnostics` first to see which file(s) are open and get associated diagnostics (errors, warnings, and info hints with line numbers).
 
 #### Testing
 
